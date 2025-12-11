@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dhruvi Sonpal — UI/UX & Graphic Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6366f1;
+      --secondary: #ec4899;
+      --accent: #8b5cf6;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+      background: var(--light);
+    }
+
+    /* Cursor */
+    .cursor {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: all 0.15s ease;
+      opacity: 0;
+    }
+
+    .cursor-follower {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.3s ease;
+      opacity: 0;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.5rem 0;
+      background: rgba(248, 250, 252, 0.8);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 1rem 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradient);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.5;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .blob-1 {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      top: -100px;
+      right: -100px;
+      animation-delay: 0s;
+    }
+
+    .blob-2 {
+      width: 350px;
+      height: 350px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      bottom: -100px;
+      left: -100px;
+      animation-delay: 7s;
+    }
+
+    .blob-3 {
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: 14s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(30px, -50px) rotate(120deg); }
+      66% { transform: translate(-20px, 20px) rotate(240deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .hero-text .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text p {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: #64748b;
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      border: none;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--dark);
+      border: 2px solid var(--dark);
+    }
+
+    .btn-secondary:hover {
+      background: var(--dark);
+      color: white;
+    }
+
+    .hero-visual {
+      position: relative;
+      animation: fadeInUp 0.8s ease 0.6s both;
+    }
+
+    .floating-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 20px;
+      margin: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      animation: fadeIn 1s ease;
+    }
+
+    .skill-tag:nth-child(even) {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .contact-info {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid #e2e8f0;
+    }
+
+    .contact-info p {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-info strong {
+      color: var(--dark);
+    }
+
+    /* Work Section */
+    .work-section {
+      padding: 8rem 0;
+      background: white;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      font-size: 1.25rem;
+      color: #64748b;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--gradient);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .project-content {
+      padding: 2rem;
+    }
+
+    .project-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-card:nth-child(even) .project-icon {
+      background: var(--gradient-2);
+    }
+
+    .project-content h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-content p {
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .project-tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: #f1f5f9;
+      color: #64748b;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 8rem 0;
+      background: var(--light);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-card h4 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card p {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 8rem 0;
+      background: var(--dark);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-content p {
+      font-size: 1.25rem;
+      color: #94a3b8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .contact-item {
+      text-align: center;
+    }
+
+    .contact-item h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #cbd5e1;
+    }
+
+    .contact-item p {
+      font-size: 1rem;
+      color: white;
+      margin: 0;
+    }
+
+    .contact-item a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-item a:hover {
+      color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      background: #020617;
+      color: #64748b;
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .social-links a {
+      color: #64748b;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: white;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-text p {
+        font-size: 1.1rem;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header h2 {
+        font-size: 2.5rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .cursor, .cursor-follower {
+        display: none;
+      }
+
+      .blob {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <!-- Navigation -->
+  <nav id="nav">
+    <div class="container">
+      <div class="nav-content">
+        <div class="logo">Dhruvi Sonpal</div>
+        <ul class="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>
+            Designing<br>
+            <span class="gradient-text">Beautiful</span><br>
+            Experiences
+          </h1>
+          <p>UI/UX Designer & Graphic Designer crafting intuitive digital experiences for startups and businesses. Based in Surat, working globally.</p>
+          <div class="hero-buttons">
+            <a href="#work" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Let's Talk</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="floating-card">
+            <h3 style="margin-bottom: 1rem; font-size: 1.3rem;">My Expertise</h3>
+            <div>
+              <span class="skill-tag">UI/UX Design</span>
+              <span class="skill-tag">Figma</span>
+              <span class="skill-tag">Prototyping</span>
+              <span class="skill-tag">Wireframing</span>
+              <span class="skill-tag">Branding</span>
+              <span class="skill-tag">Illustration</span>
+              <span class="skill-tag">Adobe Suite</span>
+            </div>
+            <div class="contact-info">
+              <p><strong>📱 Phone:</strong> <a href="tel:+918511420134" style="color: inherit;">+91 85114 20134</a></p>
+              <p><strong>📍 Location:</strong> Surat, Gujarat</p>
+              <p><strong>💼 Status:</strong> Available for freelance</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Section -->
+  <section class="work-section" id="work">
+    <div class="container">
+      <div class="section-header">
+        <h2>Selected Work</h2>
+        <p>Crafting digital experiences that users love</p>
+      </div>
+      <div class="projects-grid">
+        <a href="https://www.figma.com/design/sufGo4YLXjkiwpP2B5A4UM/Go4Food-%7C-Smart-Food-Delivery-Ecosystem-for-All-Users?node-id=291-6675&t=10s71c3hpgyEvmYt-0" target="_blank" class="project-card">
+          <div class="project-content">
+            <div class="project-icon">🍔</div>
+            <h3>Go4Food</h3>
+            <p>Smart food delivery ecosystem with seamless user flows and micro-interactions</p>
+            <span class="project-tag">UI/UX</span>
+          </div>
+        </a>
+
+        <a href="https://www.figma.com/design/CHSJLbqxjy7MAe7elLiB5p/True-Fitness---AI-Generated-Meal---Fitness-Plan?node-id=2003-33822&t=d0gH0Ve1YwHXywEZ-0" target="_blank" class="project-card">
+          <div class="project-content">
+            <div class="project-icon">💪</div>
+            <h3>True Fitness</h3>
+            <p>AI-powered fitness app with personalized meal and workout plans</p>
+            <span class="project-tag">Mobile</span>
+          </div>
+        </a>
+
+        <a href="https://www.figma.com/design/6UGuwEY14OcYqSRW2nhGrt/Snippayy-%7C-OCR-bill-split-app?node-id=1-6&p=f&t=8zWZTZD3w2eDUx8g-0" target="_blank" class="project-card">
+          <div class="project-content">
+            <div class="project-icon">📱</div>
+            <h3>Snippayy</h3>
+            <p>OCR-powered bill splitting app with intuitive scanning experience</p>
+            <span class="project-tag">Product</span>
+          </div>
+        </a>
+
+        <a href="https://www.figma.com/design/9kZsYr1teGCS5rvyBQyklL/Untrade-%7C-Fintech-SaaS-Treding-Platform?node-id=1-202&p=f&t=cOTx02e96P7m6C60-0" target="_blank" class="project-card">
+          <div class="project-content">
+            <div class="project-icon">📊</div>
+            <h3>Untrade</h3>
+            <p>Fintech SaaS platform with complex trading dashboards and flows</p>
+            <span class="project-tag">Dashboard</span>
+          </div>
+        </a>
+
+        <a href="https://www.figma.com/proto/IzdJJ7HpcHK7sopIC7PAl6/Fitness-Application-Design---Prototypes--Community-?node-id=1-2&t=OWb4mPdcCRq5NJTn-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A1404" target="_blank" class="project-card">
+          <div class="project-content">
+            <div class="project-icon">🏃</div>
+            <h3>Fitness App Prototype</h3>
+            <p>Interactive fitness app with community features and engagement flows</p>
+            <span class="project-tag">Prototype</span>
+          </div>
+        </a>
+
+        <a href="https://www.figma.com/proto/uQMphwApIXHGTN3PtkXIZ6/My-website-project--Community-?node-id=3-75&t=TMOZMdJi7cGdEowR-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A10669" target="_blank" class="project-card">
+          <div class="project-content">
+            <div class="project-icon">🌐</div>
+            <h3>Website Community Project</h3>
+            <p>Community-focused website with interactive prototype and user flows</p>
+            <span class="project-tag">Web Design</span>
+          </div>
+        </a>
+
+        <a href="https://www.experlu.com/" target="_blank" class="project-card">
+          <div class="project-content">
+            <div class="project-icon">💼</div>
+            <h3>Experlu</h3>
+            <p>Modern website design with focus on user experience and engagement</p>
+            <span class="project-tag">Web</span>
+          </div>
+        </a>
+
+        <a href="https://www.rhinorank.io/" target="_blank" class="project-card">
+          <div class="project-content">
+            <div class="project-icon">🎨</div>
+            <h3>Rhinorank</h3>
+            <p>Brand identity and website UI for SaaS platform</p>
+            <span class="project-tag">Branding</span>
+          </div>
+        </a>
+
+        <a href="https://nonadentalarts.org/dental-implant.html" target="_blank" class="project-card">
+          <div class="project-content">
+            <div class="project-icon">🦷</div>
+            <h3>Dental Implant Design</h3>
+            <p>Clean, professional design for dental clinic web page</p>
+            <span class="project-tag">Healthcare</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h3>Turning Complex Problems into Simple Solutions</h3>
+          <p>I'm a product-minded designer who believes great design is invisible. My approach combines user research, rapid prototyping, and pixel-perfect execution to create experiences that feel effortless.</p>
+          <p>With expertise in UI/UX design and graphic design, I help startups and businesses transform their ideas into beautiful, functional products that users love.</p>
+          <a href="#contact" class="btn btn-primary">Work With Me</a>
+        </div>
+        <div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h4>50+</h4>
+              <p>Projects Completed</p>
+            </div>
+            <div class="stat-card">
+              <h4>30+</h4>
+              <p>Happy Clients</p>
+            </div>
+            <div class="stat-card">
+              <h4>5+</h4>
+              <p>Years Experience</p>
+            </div>
+            <div class="stat-card">
+              <h4>100%</h4>
+              <p>Client Satisfaction</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-content">
+        <h2>Let's Create Something Amazing</h2>
+        <p>Have a project in mind? Let's discuss how we can work together to bring your vision to life.</p>
+        <div class="contact-buttons">
+          <a href="tel:+918511420134" class="btn btn-primary">Call Me</a>
+          <a href="mailto:dhruvisonpal25@gmail.com" class="btn btn-secondary">Email Me</a>
+        </div>
+        <div class="contact-info-grid">
+          <div class="contact-item">
+            <h4>Phone</h4>
+            <p><a href="tel:+918511420134">+91 85114 20134</a></p>
+          </div>
+          <div class="contact-item">
+            <h4>Location</h4>
+            <p>Surat, Gujarat, India</p>
+          </div>
+          <div class="contact-item">
+            <h4>Availability</h4>
+            <p>Full-time Freelance</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="social-links">
+        <a href="#">LinkedIn</a>
+        <a href="#">Behance</a>
+        <a href="#">Dribbble</a>
+      </div>
+      <p>© 2024 Dhruvi Sonpal — UI/UX & Graphic Designer</p>
+    </div>
+  </footer>
+
+  <script>
+    
+    // Navbar scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.project-card, .stat-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'all 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
